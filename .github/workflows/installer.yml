@@ -1,0 +1,25 @@
+name: installer
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/installer/**", "packages/design/**", ".github/workflows/installer.yml"]
+  pull_request:
+    paths: ["apps/installer/**", "packages/design/**", ".github/workflows/installer.yml"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/installer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/installer/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build

@@ -1,0 +1,67 @@
+/*
+ * Boot surfaces. Laid out in fractions of the screen height (vh) and width (vw), like the
+ * GRUB and Plymouth themes, so one spec covers 1366 × 768 to 3840 × 2160. Always dark.
+ * 1080p references: 1vh = 10.8px.
+ */
+.screen{position:fixed;inset:0;background:var(--bg-000);color:var(--ink-100);overflow:hidden;outline:none}
+.screen:focus-visible{box-shadow:none}
+
+/* ---- GRUB ---- */
+.grub{font-family:var(--font-mono);font-variant-ligatures:none}
+.grub__mark{position:absolute;left:4.44vh;top:4.44vh;width:4.44vh;height:4.44vh}
+.grub__menu{position:absolute;left:15%;top:30%;width:70%;max-height:45%;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.74vh}
+.grub__menu li{height:3.7vh;padding:0 1.48vh;display:flex;align-items:center;font-size:2.22vh;color:var(--ink-200);cursor:default;white-space:nowrap;overflow:hidden}
+.grub__menu li.on{background:var(--lime-fill);color:var(--on-lime);font-weight:700}
+.grub__timeout{position:absolute;left:15%;top:78%;width:70%;height:2px;background:var(--line-100)}
+.grub__timeout i{display:block;height:100%;background:var(--lime-fill);transition:width 1s linear}
+.grub__label,.grub__help{position:absolute;left:15%;width:70%;font-size:1.48vh;line-height:2.22vh;color:var(--ink-300);white-space:pre}
+.grub__label{top:80%}
+.grub__help{top:92%}
+
+/* ---- Plymouth splash ---- */
+.splash__mark{position:absolute;left:50%;top:36vh;height:12vh;width:12vh;transform:translateX(-50%)}
+.splash__mark.up{top:22vh}
+.splash__name{position:absolute;left:0;right:0;top:60vh;text-align:center}
+/* Cap height 0.022H: Space Grotesk caps are about 0.7em. */
+.splash__name .wordmark{font-size:3.14vh;color:var(--ink-100)}
+.splash__bar{position:absolute;left:50%;top:72vh;width:12.5vw;height:2px;transform:translateX(-50%);background:var(--line-100)}
+.splash__bar i{display:block;height:100%;width:0;background:var(--lime-fill);transition-property:width;transition-timing-function:linear}
+/* Cap height 0.009H: JetBrains Mono caps are about 0.73em. */
+.splash__status{position:absolute;left:0;right:0;top:75vh;text-align:center;font:400 1.3vh/1.6 var(--font-mono);color:var(--ink-300)}
+.splash__hint{position:absolute;right:2vw;bottom:2vh;font:400 1.2vh/1 var(--font-mono);color:var(--ink-300);opacity:.8}
+
+/* Mark sequence: back link, front link, then the Lime middle link. 600ms linear, once. */
+.mark--seq .mark__back{animation:mk-in 200ms linear both}
+.mark--seq .mark__front{animation:mk-in 200ms linear 200ms both}
+.mark--seq .mark__mid{animation:mk-in 200ms linear 400ms both}
+@keyframes mk-in{from{opacity:0}to{opacity:1}}
+
+/* Disk unlock prompt: square box W/4 wide at 0.6H. No shake, no animation. */
+.unlock{position:absolute;left:37.5vw;top:60vh;width:25vw;min-width:280px;border:1px solid var(--line-200);padding:2.2vh;background:var(--bg-000)}
+@media (max-width:1120px){.unlock{left:50%;transform:translateX(-50%)}}
+.unlock__t{display:block;font:600 max(14px,2vh)/1.4 var(--font-sans);color:var(--ink-100)}
+.unlock__field{position:relative;margin-top:1.5vh;height:max(32px,4vh);border:1px solid var(--line-200);border-radius:var(--radius-1);display:flex;align-items:center;padding:0 10px}
+.unlock__field:focus-within{box-shadow:var(--focus-ring)}
+.unlock__dots{font:400 max(14px,1.8vh)/1 var(--font-mono);letter-spacing:2px;color:var(--ink-100);display:flex;align-items:center;pointer-events:none}
+.unlock__caret{display:inline-block;width:1px;height:1.2em;background:var(--lime-fill);margin-left:2px}
+.unlock__field input{position:absolute;inset:0;opacity:0;width:100%;cursor:text}
+.unlock__err{margin-top:1.2vh;font:400 max(12px,1.5vh)/1.5 var(--font-mono);color:var(--halt)}
+
+/* Verbose console */
+.verbose{overflow:auto}
+.vterm{margin:0;min-height:100%;border:0;padding:24px 32px;font-size:14px;line-height:20px}
+.vterm .emblem{display:block;line-height:1}
+.vterm__in{background:transparent;border:0;color:transparent;caret-color:transparent;width:1px;padding:0;font:inherit;outline:none}
+.vterm__in:focus-visible{box-shadow:none}
+
+/* Hand-off (preview chrome, not a designed surface) */
+.handoff{display:flex;align-items:center;justify-content:center;padding:24px}
+.handoff__box{max-width:520px;font-family:var(--font-sans)}
+.handoff h1{font:600 24px/32px var(--font-sans);color:var(--ink-000);margin:20px 0 6px}
+.handoff p{color:var(--ink-200);margin:0 0 20px}
+.handoff .row{display:flex;gap:8px;flex-wrap:wrap}
+.handoff a.tr-btn{text-decoration:none}
+
+@media (prefers-reduced-motion:reduce){
+  .mark--seq path{animation:none!important;opacity:1}
+}
