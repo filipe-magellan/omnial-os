@@ -1,0 +1,10 @@
+{
+  "name": "@trinity/design",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Trinity.OS design tokens and tr-* component styles, shared by the apps in this repo.",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./components.css": "./components.css"
+  }
+}

@@ -3,9 +3,9 @@ name: node-console
 on:
   push:
     branches: [main]
-    paths: ["apps/node-console/**", ".github/workflows/node-console.yml"]
+    paths: ["apps/node-console/**", "packages/design/**", ".github/workflows/node-console.yml"]
   pull_request:
-    paths: ["apps/node-console/**", ".github/workflows/node-console.yml"]
+    paths: ["apps/node-console/**", "packages/design/**", ".github/workflows/node-console.yml"]
 
 jobs:
   check:

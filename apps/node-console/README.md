@@ -28,7 +28,7 @@ src/
   state/                NodeProvider (snapshot + client), toasts, selection, hash routing
   components/           tr-* components: StampCard, QosGauge, InvariantGrid, AuditTable, dialogs
   views/                Overview, Stamps, Nhis, Skills, Invariants, Audit
-  styles/               tokens.css, components.css (design system), console.css (shell)
+  styles/               console.css (shell); tokens and tr-* styles come from packages/design
 ```
 
 ## Connecting a real node
