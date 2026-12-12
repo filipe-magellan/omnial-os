@@ -1,0 +1,31 @@
+/* Trinity.OS design tokens (Obsidian + Lime), from the design system tokens.json. Dark is the default; light via :root[data-theme=light]. */
+:root{
+  color-scheme:dark;
+  --bg-000:#050506;--bg-100:#0B0B0C;--bg-200:#141416;--bg-300:#1C1C1F;--glass:#141416B8;
+  --line-100:#2A2A2E;--line-200:#707078;
+  --ink-000:#FFFFFF;--ink-100:#E6E6E8;--ink-200:#A9A9B0;--ink-300:#96969E;
+  --lime:#B8F25C;--lime-fill:#B8F25C;--lime-fill-hover:#CCF78A;--lime-fill-active:#A3E03F;--on-lime:#0B0B0C;--lime-wash:#1B2410;--mark-node:#B8F25C;
+  --verified:var(--lime);--verified-wash:var(--lime-wash);
+  --intent:#8AB4FF;--intent-wash:#111C33;--caution:#F7B448;--caution-wash:#2B2110;--halt:#F4606F;--halt-wash:#2E1216;
+  --focus:var(--lime);
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --space-0-5:2px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;
+  --radius-0:0px;--radius-1:2px;--radius-2:4px;
+  --elev-overlay:0 0 0 1px #707078,0 24px 64px rgba(0,0,0,.7);
+  --focus-ring:0 0 0 2px #0B0B0C,0 0 0 4px #B8F25C;
+  --border-hair:1px;--border-tick:2px;--tick-length:8px;
+  --dur-fast:80ms;--dur-base:160ms;--dur-panel:240ms;
+  --ease-standard:cubic-bezier(0.2,0,0,1);--ease-exit:cubic-bezier(0.4,0,1,1);
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --bg-000:#E9E9EB;--bg-100:#F5F5F6;--bg-200:#FFFFFF;--bg-300:#ECECEE;--glass:#FFFFFFCC;
+  --line-100:#D9D9DD;--line-200:#7A7A82;
+  --ink-000:#000000;--ink-100:#0B0B0C;--ink-200:#3D3D43;--ink-300:#55555C;
+  --lime:#2E4F00;--lime-wash:#E3F5C8;--mark-node:#5C8F14;
+  --intent:#1A44A0;--intent-wash:#E3ECFC;--caution:#6A4000;--caution-wash:#F8EBD3;--halt:#9A0F28;--halt-wash:#FAE3E6;
+  --elev-overlay:0 0 0 1px #7A7A82,0 24px 64px rgba(0,0,0,.16);
+  --focus-ring:0 0 0 2px #F5F5F6,0 0 0 4px #2E4F00;
+}
